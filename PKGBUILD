@@ -146,11 +146,11 @@ pkgver=${_major}.${_minor}
 _tagrel=1
 
 # Version PKG
-pkgrel=3
+pkgrel=4
 
 # --- STELLAOS ---
-_stella_version="1.5"
-pkgdesc="StellaOS Kernel v${_stella_version} (Based on Linux ${pkgver} with BORE and eBPF)"
+_stella_version="1.6"
+pkgdesc="StellaOS Kernel v${_stella_version} (With vram-booster, BORE and eBPF)"
 url="https://github.com/Stella-OS-Linux/kernel"
 # ---------------------------
 
@@ -186,6 +186,12 @@ source=(
     "https://stellaos.org/sources/kernel/linux-stella-${pkgver}.tar.gz"
     "config"
     "https://stellaos.org/sources/kernel/stella-bore.patch"
+    "0001-vram.patch"
+    "0002-vram.patch"
+    "0003-vram.patch"
+    "0004-vram.patch"
+    "0005-vram.patch"
+    "0006-vram.patch"
 )
 
 # LLVM makedepends
@@ -455,6 +461,7 @@ prepare() {
     if [ "$_build_nvidia_open" = "yes" ]; then
         patch -Np1 -i "${srcdir}/0002-Add-IBT-support.patch" -d "${srcdir}/${_nv_open_pkg}/"
     fi
+
 }
 
 _sign_modules() {
@@ -734,7 +741,12 @@ for _p in "${pkgname[@]}"; do
     }"
 done
 
-b2sums=('SKIP'
-        'SKIP'
-        'SKIP')
-nano PKGBUILD
+sha256sums=('0231081308266363f3dfb1472131e7a245a5ce684042930f57a9b370867c67a0'
+            '4c8d3311ea90222d709ad6a2afcb3ec3b86433166518f85ba376f4707966eddc'
+            '0083019f00e2adca28c75ce876472c7544c50d524023af485604b5172bef75e0'
+            '1e310958abe25feb674dc77e72e6a5bf1d1b84744ef10015bc9c9bab1c1000a1'
+            '2e168c4a7a5e173f3a74437e81abea69d92e34bfe6b87efb732ff6c81aee1533'
+            'fec737a3f4f540e577b242b8afeabbd8bd54dfcbf162784fd4476dc6bfac43e1'
+            '8febe9f2845ae6655a6b2de73246356a155969ef9ed10053e0c1f63dddd278e1'
+            'bae7b274dc9098ba1a56a0b0805869e4d7c7074f9426a7c8e2423f0905d83ec3'
+            'd9e6ad9b19c53f9dfbabe58034fa25e2bb1975cf93ad1826b2954e3c253960ed')
